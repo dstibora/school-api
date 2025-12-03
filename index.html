@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Obrázků a Fotografií</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Katalog Obrázků a Fotografií</h1>
+            <nav>
+                <button class="nav-btn active" data-section="search">Vyhledávání</button>
+                <button class="nav-btn" data-section="favorites">Oblíbené</button>
+            </nav>
+        </header>
+
+        <section id="search-section" class="section active">
+            <div class="search-container">
+                <h2>Vyhledat obrázky</h2>
+                <form id="search-form">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Zadejte klíčové slovo..." 
+                        required
+                    >
+                    <button type="submit">Hledat</button>
+                </form>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filter-type">Typ obrázku:</label>
+                        <select id="filter-type">
+                            <option value="all">Všechny</option>
+                            <option value="photo">Fotografie</option>
+                            <option value="illustration">Ilustrace</option>
+                            <option value="vector">Vektory</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-orientation">Orientace:</label>
+                        <select id="filter-orientation">
+                            <option value="all">Všechny</option>
+                            <option value="horizontal">Horizontální</option>
+                            <option value="vertical">Vertikální</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-color">Barva:</label>
+                        <select id="filter-color">
+                            <option value="">Všechny</option>
+                            <option value="red">Červená</option>
+                            <option value="orange">Oranžová</option>
+                            <option value="yellow">Žlutá</option>
+                            <option value="green">Zelená</option>
+                            <option value="turquoise">Tyrkysová</option>
+                            <option value="blue">Modrá</option>
+                            <option value="pink">Růžová</option>
+                            <option value="white">Bílá</option>
+                            <option value="gray">Šedá</option>
+                            <option value="black">Černá</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">Načítání...</div>
+            <div id="error" class="error hidden"></div>
+            
+            <div id="results-info" class="results-info hidden"></div>
+            <div id="results" class="gallery"></div>
+            
+            <div id="pagination" class="pagination hidden">
+                <button id="load-more-btn" class="load-more-btn">Načíst další obrázky</button>
+            </div>
+        </section>
+
+        <section id="favorites-section" class="section">
+            <h2>Oblíbené obrázky</h2>
+            <div id="favorites-empty" class="empty-message hidden">
+                Zatím nemáte žádné oblíbené obrázky.
+            </div>
+            <div id="favorites-gallery" class="gallery"></div>
+        </section>
+    </div>
+
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <img id="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <p id="modal-author"></p>
+                <div class="modal-stats">
+                    <span class="stat"><span id="modal-views">0</span> zobrazení</span>
+                    <span class="stat"><span id="modal-likes">0</span> lajků</span>
+                    <span class="stat"><span id="modal-downloads">0</span> stažení</span>
+                </div>
+                <div class="modal-details">
+                    <p><strong>Rozměry:</strong> <span id="modal-dimensions"></span></p>
+                    <p><strong>Typ:</strong> <span id="modal-type"></span></p>
+                </div>
+                <div class="modal-actions">
+                    <button id="modal-favorite-btn" class="favorite-btn add">Přidat do oblíbených</button>
+                    <a id="modal-download-link" href="" target="_blank" class="download-btn">Stáhnout originál</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
